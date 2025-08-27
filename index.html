@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ズンソン・ジャヤ</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+    :root {
+      --primary-color: #003dba;
+      --text-color: #fff;
+      --link-color: #ffeb3b;
+      --border-color: #ccc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    body {
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)), url('znxonn.jpg') no-repeat center/cover;
+      color: var(--text-color);
+      overflow: hidden;
+    }
+    .container {
+      width: 90%; max-width: 600px; min-height: 400px;
+      padding: 40px; background: transparent;
+      border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      text-align: center; position: relative;
+      z-index: 2; /* biar di atas animasi */
+    }
+    h2 { margin-bottom: 20px; }
+    .input-group { margin-bottom: 20px; text-align: left; }
+    .input-group input {
+      width: 100%; padding: 12px 10px; font-size: 1rem;
+      border: 1px solid var(--border-color); border-radius: 12px;
+      background: rgba(255,255,255,0.1); color: #fff;
+    }
+    .btn {
+      width: 100%; padding: 12px; font-size: 1.1rem; font-weight: 600;
+      border-radius: 12px; cursor: pointer;
+      border: 2px solid var(--primary-color); background: transparent; color: #fff;
+      transition: 0.3s; margin-bottom: 10px;
+    }
+    .btn:hover { background: var(--primary-color); }
+    a { color: var(--link-color); text-decoration: none; font-weight: 600; cursor: pointer; }
+    .hidden { display: none; }
+    .contact-item {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; margin: 10px 0;
+    }
+    .contact-item img { width: 30px; height: 30px; }
+    footer {
+      position: absolute; bottom: 10px; left: 0; right: 0;
+      text-align: center; font-size: 0.8rem; color: #ccc;
+    }
+    .box {
+      border: 1px solid var(--border-color); padding: 20px; border-radius: 10px;
+      background: rgba(255,255,255,0.05); margin: 20px 0;
+    }
+    .error-text {
+      color: red;
+      font-size: 14px;
+      margin-bottom: 8px;
+      display: none;
+    }
+    .success-text {
+      color: red;
+      font-size: 15px;
+      margin-top: 15px;
+      font-weight: bold;
+      display: none;
+    }
+  
+  </style>
+</head>
+<body>
+       <div class="container">
+    <!-- LOGIN PAGE -->
+      <div id="loginPage">
+          <h2>ログイン</h2>
+    <form onsubmit="goMenu(event)">
+        <div class="input-group">
+      <input type="email" id="loginEmail" required placeholder="電子メール">
+        </div>
+
+         <div class="input-group">
+      <input type="password" id="loginPass" required placeholder="パスワード">
+         </div>
+        <div id="loginError" style="color: red; text-align: center; margin: 8px 0; font-size: 14px;"></div>
+        <div style="text-align:right;margin-bottom:15px;">
+       <a onclick="showPage('forgotPage')">ページを忘れた場合</a>
+      </div>
+   <button type="submit" class="btn">ログイン</button>
+</form>
+      <div>アカウントをお持ちではありませんか？<a onclick="showPage('registerPage')">登録する</a></div>
+    </div>
+
+    <!-- LOADING PAGE -->
+      <div id="loadingPage" class="hidden">
+         <div class="loading-wrapper">
+              <h2>読み込み中...</h2>
+               <p>しばらくお待ちください</p>
+         </div>
+      </div>
+
+   <style>
+        #loadingPage {
+        position: fixed; /* biar nutup semua layar */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: transparent; /* opsional, biar bersih */
+        flex-direction: column;
+        text-align: center;
+        z-index: 9999; /* biar selalu di atas */
+    }
+       #loadingPage.hidden {
+       display: none;
+    }
+      #loadingPage h2 {
+      margin-bottom: 20px;
+    }
+      #loadingPage p {
+      font-size: 17px;
+    }
+   </style>
+
+
+
+    <!-- REGISTER PAGE -->
+    <div id="registerPage" class="hidden">
+      <h2>登録する</h2>
+      <form>
+        <div class="input-group"><input type="email" required placeholder="電子メール"></div>
+        <div class="input-group"><input type="password" required placeholder="パスワード"></div>
+        <div class="input-group"><input type="text" required placeholder="ノモール・ペルムブアット"></div>
+        <button type="button" class="btn" onclick="showPage('loginPage')">登録する</button>
+      </form>
+      <div>アカウントをお持ちではありませんか？<a onclick="showPage('loginPage')">ログイン</a></div>
+    </div>
+
+    <!-- FORGOT PASSWORD PAGE -->
+    <div id="forgotPage" class="hidden">
+      <h2>接触</h2>
+      <div class="contact-item"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png"><a href="https://wa.me/2250151350685" target="_blank">経由</a></div>
+      <div class="contact-item"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png"><a href="https://t.me/DewaaNizaa" target="_blank">電報経由</a></div>
+      <div class="contact-item"><img src="https://cdn-icons-png.flaticon.com/512/733/733553.png"><a href="https://github.com/ZnxonnZ" target="_blank">ギットハブ</a></div>
+      <div style="margin-top:20px;"><a onclick="showPage('loginPage')">ログインに戻る</a></div>
+    </div>
+
+    <!-- MENU UTAMA -->
+    <div id="menuPage" class="hidden">
+      <h2 style="margin-bottom:30px;">いらっしゃいませ 先生へ ズンソン</h2>
+      <button class="btn" onclick="showPage('helpPage')">ヘルプ</button>
+      <button class="btn" onclick="showPage('supportPage')">サポート</button>
+      <button class="btn" onclick="showPage('Information')">情報</button>
+      <button class="btn" onclick="showPage('WhatssApp')">経由</button>
+      <button class="btn" onclick="showPage('Telegram')">電報経由</button>
+      <button class="btn" onclick="showPage('Tiktok')">ティックトック経由</button>
+      <button class="btn" onclick="showPage('Website')">ウェブサイト経由</button>
+      <div style="margin-top:20px;"><a onclick="showPage('loginPage')">ログアウト</a></div>
+      <footer>© 2000 開発者 ズンソン</footer>
+    </div>
+
+    <!-- HELP PAGE -->
+    <div id="helpPage" class="hidden">
+      <h2>ヘルプと連絡先</h2>
+    <div class="contact-item">
+     <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png">
+      <a href="https://wa.me/2250151350685" target="_blank">経由</a>
+     </div>
+        <div class="contact-item">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png">
+      <a href="https://t.me/DewaaNizaa" target="_blank">電報経由</a>
+     </div>
+      <div class="contact-item">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733553.png">
+    <a href="https://tiktok.com/ZnxonnZ" target="_blank">ギットハブ</a>
+     </div>
+     <div style="margin-top:20px;">
+       <a onclick="showPage('menuPage')">メニューに戻る</a>
+     </div>
+    </div>
+
+         <!-- SUPPORT PAGE -->
+<div id="supportPage" class="hidden">
+  <h2>サポート</h2>
+
+  <div class="box">
+    <h3 style="font-size:20px; margin-bottom:10px;">メーカー</h3>
+    <p style="font-size:18px; font-weight:600; margin:5px 0;">Developer Znxonn</p>
+  </div>
+
+  <div class="box">
+    <h3 style="font-size:20px; margin-bottom:10px;">サポート</h3>
+    <p style="font-size:18px; font-weight:600; margin:5px 0;">Gods</p>
+    <p style="font-size:18px; font-weight:600; margin:5px 0;">Family</p>
+    <p style="font-size:18px; font-weight:600; margin:5px 0;">Nizaa</p>
+    <p style="font-size:18px; font-weight:600; margin:5px 0;">Lanzzy</p>
+    <p style="font-size:18px; font-weight:600; margin:5px 0;">Yuuta</p>
+    <p style="font-size:18px; font-weight:600; margin:5px 0;">Argaa</p>
+    <p style="font-size:18px; font-weight:600; margin:5px 0;">Yanzz</p>
+    <p style="font-size:18px; font-weight:600; margin:5px 0;">Kaizen</p>
+    <p style="font-size:18px; font-weight:600; margin:5px 0;">Senno</p>
+  </div>
+
+  <div style="margin-top:20px;">
+    <a onclick="showPage('menuPage')">メニューに戻る</a>
+    </div>
+  </div>
+
+    <!-- Information -->
+    <div id="Information" class="hidden">
+       <h2>情報</h2>
+       <h1>ウェブサイトについて</h1>
+       <p>Terima Kasih Karena Sudah Mau Mampir Website Akuu</p>
+       <p>-</p>
+       <p>Website Ini Masih Masa Maintance Karena Masih Banyak Kekurangan Yaitu Di JavaScript Dan Python</p>
+       <p>-</p>
+       <p>Dimana Kedua Ini Masih Belum Aku Kembangin Karena Ini Project Aku Buat Sendiri Ngk Ada Teman Yang Pintar Js Sama Py Makanya Masih Kosong Untuk Fitur Bugsnya</p>
+       <p>-</p>
+       <p>Mohon Di Maklumin Karena Masih Belajar Yaa Teman" Dan Juga Aku Masih Belum Terlalu Paham Bagian Mengirim Langsung Atau Otomatis Kekirim Bugsnya Karena Masih Pemula</p>
+       <p>-</p>
+       <p>Lagipula Aku Ngk Punya Api Buat Bikin Server Dan Device Ngk Terlalu Memumpuni Karena Kentang Bangett</p>
+       <p>-</p>
+       <p>Sekali Lagi Terima Kasih Karena Sudah Mampir Ke Sini Dan Masih Banyak Kekurangannya</p>
+      <div style="margin-top:20px;"><a onclick="showPage('menuPage')">メニューに戻る</a>
+      </div>
+    </div>
+
+    <!-- WhatsApp -->
+    <div id="WhatssApp" class="hidden">
+      <h2>経由</h2>
+      <p id="waError" class="error-text">Masukkan nomor target 5-13 digit</p>
+      <div class="input-group"><input type="text" id="waTarget" placeholder="Masukkan Nomor Target"></div>
+      <button class="btn" onclick="sendAction('waTarget','waError','Crash Android berhasil ☣︎')">Crash Android</button>
+      <button class="btn" onclick="sendAction('waTarget','waError','Crash Iphone berhasil ☣︎')">Crash Iphone</button>
+      <button class="btn" onclick="sendAction('waTarget','waError','Ultimate Fase Max berhasil ☣︎')">Utimate Fase Max</button>
+      <button class="btn" onclick="sendAction('waTarget','waError','Forclose Montion Max berhasil ☣︎')">Forclose Montion</button>
+      <button class="btn" onclick="sendAction('waTarget','waError','Buldozer Hard Error Max berhasil ☣︎')">Buldozer Hard</button>
+      <button class="btn" onclick="sendAction('waTarget','waError','Banned WhatssApp Permanen Batu Berhasil')">Banned WhatssApp</button>
+      <button class="btn" onclick="sendAction('waTarget','waError','Umbanned WhatssApp Permanen Berhasil')">Unbanned WhatssApp</button>
+      <div id="waSuccess" class="success-text"></div>
+      <div style="margin-top:20px;"><a onclick="showPage('menuPage')">メニューに戻る</a></div>
+    </div>
+
+    <!-- Telegram -->
+    <div id="Telegram" class="hidden">
+      <h2>電報経由</h2>
+      <p id="tgError" class="error-text">Masukkan nama target tanpa @</p>
+      <div class="input-group"><input type="text" id="tgTarget" placeholder="Masukkan Nama Tanpa @"></div>
+      <button class="btn" onclick="sendAction('tgTarget','tgError','Report Akun berhasil ☣︎')">Report Akun</button>
+      <button class="btn" onclick="sendAction('tgTarget','tgError','Report Deksripsi Berhasil')">Report Deksripsi</button>
+      <button class="btn" onclick="sendAction('tgTarget','tgError','Forclose Montion Max berhasil ☣︎')">Forclose Montion</button>
+      <button class="btn" onclick="sendAction('tgTarget','tgError','Buldozer 100GB Hard Error Max berhasil ☣︎')">Buldozer Hard Max</button>
+      <button class="btn" onclick="sendAction('tgTarget','tgError',Banned Batu Permanen Berhasil)">Banned Nomor</button>
+      <button class="btn" onclick="sendAction('tgTarget','tgError','Umbanned Pemanen Berhasil')">Unbanned Nomor</button>
+      <div id="tgSuccess" class="success-text"></div>
+      <div style="margin-top:20px;"><a onclick="showPage('menuPage')">メニューに戻る</a></div>
+    </div>
+
+    <!-- TikTok -->
+    <div id="Tiktok" class="hidden">
+      <h2>ティックトック経由</h2>
+      <p id="ttError" class="error-text">Masukkan nama target tanpa @</p>
+      <div class="input-group"><input type="text" id="ttTarget" placeholder="Masukkan Nama Tanpa @"></div>
+      <button class="btn" onclick="sendAction('ttTarget','ttError','Report Akun berhasil ☣︎')">Report Akun</button>
+      <button class="btn" onclick="sendAction('ttTarget','ttError','Spam Like berhasil ☣︎')">Spam Like</button>
+      <button class="btn" onclick="sendAction('ttTarget','ttError','Spam Commend berhasil ☣︎')">Spam Commend</button>
+      <button class="btn" onclick="sendAction('ttTarget','ttError','Display Akun Tiktok Berhasil')">Display Akun</button>
+      <button class="btn" onclick="sendAction('ttTarget','ttError','Teror Tiktok Berhasil Meneror')">Teror Tiktok</button>
+      <button class="btn" onclick="sendAction('ttTarget','ttError','Banned Tiktok Berhasil')">Banned Tiktok</button>
+      <button class="btn" onclick="sendAction('ttTarget','ttError','unbanned Tiktok Berhasil')">Unbanned Tiktok</button>
+      <div id="ttSuccess" class="success-text"></div>
+      <div style="margin-top:20px;"><a onclick="showPage('menuPage')">メニューに戻る</a></div>
+    </div>
+
+    <!-- Website -->
+    <div id="Website" class="hidden">
+      <h2>ウェブサイト経由</h2>
+      <p id="webError" class="error-text">Masukkan link dengan http atau https</p>
+      <div class="input-group"><input type="text" id="webTarget" placeholder="Masukkan Link Https/http"></div>
+      <button class="btn" onclick="sendAction('webTarget','webError','Ddos Attack berhasil ☣︎')">Ddos Attack</button>
+      <button class="btn" onclick="sendAction('webTarget','webError','Ddos Api berhasil ☣︎')">Ddos Api Server</button>
+      <button class="btn" onclick="sendAction('webTarget','webError','Blank Server berhasil ☣︎')">Blank Server </button>
+      <button class="btn" onclick="sendAction('webTarget','webError','Error Ui Server berhasil ☣︎')">Error Ui Server</button>
+      <button class="btn" onclick="sendAction('webTarget','webError','No Logic Screen berhasil ☣︎')">No Logic</button>
+      <button class="btn" onclick="sendAction('webTarget','webError','Deface Ui Server berhasil ☣︎')">Deface Ui</button>
+      <div id="webSuccess" class="success-text"></div>
+      <div style="margin-top:20px;"><a onclick="showPage('menuPage')">メニューに戻る</a></div>
+    </div>
+  </div>
+
+<script>
+  function showPage(pageId) {
+    document.querySelectorAll('.container > div').forEach(el => el.classList.add('hidden'));
+    document.getElementById(pageId).classList.remove('hidden');
+  }
+
+  function goMenu(e) {
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value;
+    const pass = document.getElementById("loginPass").value;
+    const errorDiv = document.getElementById("loginError");
+    errorDiv.innerText = "";
+
+    if (email === "developerznxonn@dvz.com" && pass === "znxonnjaya") {
+      showPage('loadingPage');
+      setTimeout(() => {
+        showPage('menuPage');
+        document.getElementById("loginEmail").value = "";
+        document.getElementById("loginPass").value = "";
+      }, 2000);
+    } else {
+      errorDiv.innerText = "メールアドレスまたはパスワードが間違っています!";
+      setTimeout(() => { errorDiv.innerText = ""; }, 3000);
+    }
+  }
+
+  function sendAction(inputId, errorId, successMessage) {
+    let input = document.getElementById(inputId);
+    let error = document.getElementById(errorId);
+    let successBox = document.getElementById(inputId.replace('Target','Success'));
+    let val = input.value.trim();
+    error.style.display = "none";
+    successBox.style.display = "none";
+
+    if (inputId.includes("wa")) {
+      if (!/^628\d{8,12}$/.test(val)) {
+        error.textContent = "Masukkan nomor dengan benar (format 628, panjang 11-15 digit)";
+        error.style.display = "block"; 
+        return;
+      }
+    }
+
+    if (inputId.includes("tg") || inputId.includes("tt")) {
+      if (val === "" || val.startsWith("@")) {
+        error.style.display = "block"; 
+        return;
+      }
+    }
+
+    if (inputId.includes("web")) {
+      if (!/^https?:\/\//.test(val)) {
+        error.style.display = "block"; 
+        return;
+      }
+    }
+
+    successBox.style.display = "block";
+    successBox.textContent = "Loading...";
+    setTimeout(() => {
+      successBox.textContent = successMessage;
+      input.value = "";
+    }, 1500);
+  }
+</script>
+</body>
+</html>
